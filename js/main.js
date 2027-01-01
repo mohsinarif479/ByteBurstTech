@@ -90,15 +90,6 @@ function normalizeProject(item, index = 0) {
   };
 }
 
-function projectGallery(item) {
-  const imageUrl = item.imageUrl || 'images/project-default.svg';
-  return Array.isArray(item.images) && item.images.length ? item.images : [imageUrl];
-}
-
-function galleryImageUrl(gallery, index = 0) {
-  return mediaUrl(gallery[index] || gallery[0] || 'images/project-default.svg');
-}
-
 function mediaUrl(url = '') {
   return String(url).includes('.blob.vercel-storage.com/')
     ? `/api/media?url=${encodeURIComponent(url)}`
@@ -119,263 +110,120 @@ async function getPortfolioItems() {
   }
 }
 
-async function renderSliderTrack(trackId) {
-  const track = document.getElementById(trackId);
-  if (!track) return;
+// Projects still using a stock placeholder get artwork that matches what they do.
+// Images uploaded from Admin are always shown as they are.
+const coverArt = [
+  [/vot|biometric/i, 'voting'],
+  [/bid|freelanc/i, 'bidder'],
+  [/ticket|reserv|booking/i, 'tickets'],
+  [/phish|url|security/i, 'phishing'],
+  [/shop|store|commerce/i, 'bookstore'],
+  [/file/i, 'files'],
+];
 
-  const items = await getPortfolioItems();
-  track.innerHTML = items
-    .map((item) => {
-      const title = escapeHtml(item.title);
-      const bannerTitle = escapeHtml(item.bannerTitle || item.title);
-      const bannerText = escapeHtml(item.bannerText || item.description);
-      const bannerIcon = escapeHtml(item.bannerIcon || 'New');
-      const imageUrl = escapeHtml(mediaUrl(item.imageUrl || 'images/project-default.svg'));
-      const gallery = Array.isArray(item.images) && item.images.length ? item.images : [item.imageUrl || 'images/project-default.svg'];
-      const galleryImages = gallery.slice(1, 4).map((image, index) => {
-        const safeImage = escapeHtml(mediaUrl(image));
-        return `<img src="${safeImage}" alt="${title} gallery image ${index + 2}" loading="lazy" />`;
-      }).join('');
-      const description = escapeHtml(item.description);
-
-      return `
-        <article class="portfolio-card slider-slide">
-          <div class="slide-banner">
-            <div class="banner-copy">
-              <span class="banner-label">Featured case study</span>
-              <div class="banner-title-wrap">
-                <span class="banner-icon">${bannerIcon}</span>
-                <div>
-                  <h3>${bannerTitle}</h3>
-                  <p>${bannerText}</p>
-                </div>
-              </div>
-            </div>
-            <div class="banner-visual">
-              <img class="banner-image" src="${imageUrl}" alt="${title}" loading="lazy" />
-              ${galleryImages ? `<div class="banner-gallery">${galleryImages}</div>` : ''}
-              <span class="banner-tag">Portfolio project</span>
-            </div>
-          </div>
-          <p>${description}</p>
-        </article>`;
-    })
-    .join('');
+function displayImage(url, title) {
+  if (!/^\/?images\/project-[a-z]+\.svg$/.test(url)) return mediaUrl(url);
+  const match = coverArt.find(([pattern]) => pattern.test(title));
+  return match ? `images/covers/${match[1]}.svg` : url;
 }
 
-async function renderPortfolioCards() {
-  const list = document.getElementById('portfolioList');
-  if (!list) return;
+const knownTech = ['MERN', 'React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'JavaScript', 'TypeScript', 'Python', 'Machine learning', 'C#', '.NET', 'SQL Server', 'MySQL', 'PostgreSQL', 'PHP', 'WordPress', 'Stripe', 'C++', 'Java'];
 
-  const items = await getPortfolioItems();
-  list.innerHTML = items
-    .map((item, index) => {
-      const title = escapeHtml(item.title);
-      const imageUrl = escapeHtml(mediaUrl(item.imageUrl || 'images/project-default.svg'));
-      const gallery = projectGallery(item);
-      const imageCount = gallery.length;
-      const galleryImages = gallery.slice(1, 4).map((image, index) => {
-        const safeImage = escapeHtml(mediaUrl(image));
-        return `<img src="${safeImage}" alt="${title} gallery image ${index + 2}" loading="lazy" />`;
-      }).join('');
-      const description = escapeHtml(item.description);
-
-      return `
-        <article class="portfolio-card portfolio-card-clickable" tabindex="0" role="button" data-project-index="${index}" aria-label="Open ${title} project gallery">
-          <div class="portfolio-media" data-gallery-count="${imageCount}">
-            <img class="portfolio-image" src="${imageUrl}" alt="${title}" loading="lazy" />
-            ${galleryImages ? `<div class="portfolio-gallery">${galleryImages}</div>` : ''}
-            ${imageCount > 1 ? `<span class="portfolio-image-count">${imageCount} images</span>` : ''}
-          </div>
-          <div class="portfolio-card-copy">
-            <span class="card-label">Mohsin project</span>
-            <h3>${title}</h3>
-            <p>${description}</p>
-            <span class="project-open-hint">View project gallery</span>
-          </div>
-        </article>`;
-    })
-    .join('');
-
-  setupPortfolioImageHover(list, items);
-  setupProjectDetail(items);
+// Tags come from the technologies named in the project's own text.
+function projectTech(item) {
+  const text = `${item.bannerTitle} ${item.bannerText} ${item.description}`;
+  return knownTech.filter((name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|[^\\w.])${escaped}(?![\\w+#])`, 'i').test(text);
+  }).slice(0, 4);
 }
 
-function setupPortfolioImageHover(list, items) {
-  const timers = new WeakMap();
+const techMarkup = (item) => projectTech(item).map((name) => `<li>${escapeHtml(name)}</li>`).join('');
 
-  function stopCycle(card) {
-    const timerId = timers.get(card);
-    if (timerId) window.clearInterval(timerId);
-    timers.delete(card);
+const arrow = (path) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 
-    const image = card.querySelector('.portfolio-image');
-    const project = items[Number(card.dataset.projectIndex)];
-    const gallery = projectGallery(project || {});
-    if (image && gallery.length) {
-      image.src = galleryImageUrl(gallery, 0);
-      image.alt = `${project?.title || 'Project'} image 1`;
-    }
-    card.classList.remove('is-cycling-images');
+function createProjectDialog() {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'project-dialog';
+  dialog.setAttribute('aria-labelledby', 'projectDialogTitle');
+  dialog.innerHTML = `
+    <div class="dialog-stage">
+      <img alt="" />
+      <button type="button" class="icon-button dialog-close" aria-label="Close project">${arrow('M6 6l12 12M18 6 6 18')}</button>
+      <button type="button" class="icon-button dialog-prev" aria-label="Previous image">${arrow('m15 5-7 7 7 7')}</button>
+      <button type="button" class="icon-button dialog-next" aria-label="Next image">${arrow('m9 5 7 7-7 7')}</button>
+      <span class="dialog-count" aria-live="polite"></span>
+    </div>
+    <div class="dialog-copy">
+      <h2 id="projectDialogTitle"></h2>
+      <p></p>
+      <ul class="tech-list"></ul>
+      <a class="button button-primary" href="contact.html">Discuss a similar project</a>
+    </div>`;
+  document.body.append(dialog);
+
+  const find = (selector) => dialog.querySelector(selector);
+  let project = null;
+  let active = 0;
+
+  function show(index) {
+    active = (index + project.images.length) % project.images.length;
+    find('img').src = displayImage(project.images[active], project.title);
+    find('img').alt = `${project.title}, image ${active + 1} of ${project.images.length}`;
+    find('.dialog-count').textContent = `${active + 1} / ${project.images.length}`;
   }
 
-  function startCycle(card) {
-    const project = items[Number(card.dataset.projectIndex)];
-    const gallery = projectGallery(project || {});
-    const image = card.querySelector('.portfolio-image');
-    if (!image || gallery.length <= 1 || timers.has(card)) return;
-
-    let activeIndex = 0;
-    card.classList.add('is-cycling-images');
-    const rotate = () => {
-      activeIndex = (activeIndex + 1) % gallery.length;
-      image.src = galleryImageUrl(gallery, activeIndex);
-      image.alt = `${project?.title || 'Project'} image ${activeIndex + 1}`;
-    };
-
-    rotate();
-    timers.set(card, window.setInterval(rotate, 1100));
-  }
-
-  list.querySelectorAll('[data-project-index]').forEach((card) => {
-    card.addEventListener('mouseenter', () => startCycle(card));
-    card.addEventListener('mouseleave', () => stopCycle(card));
-    card.addEventListener('focusin', () => startCycle(card));
-    card.addEventListener('focusout', () => stopCycle(card));
-  });
-}
-
-function setupProjectDetail(items) {
-  const list = document.getElementById('portfolioList');
-  const detail = document.getElementById('projectDetail');
-  const titleElement = document.getElementById('projectDetailTitle');
-  const descriptionElement = document.getElementById('projectDetailDescription');
-  const track = document.getElementById('projectDetailTrack');
-  const dots = document.getElementById('projectDetailDots');
-  const previousButton = document.getElementById('projectDetailPrev');
-  const nextButton = document.getElementById('projectDetailNext');
-  const closeButton = document.getElementById('closeProjectDetail');
-  if (!list || !detail || !titleElement || !descriptionElement || !track || !dots) return;
-
-  let activeImage = 0;
-  let activeProject = 0;
-
-  function updateImage(index) {
-    const slides = Array.from(track.children);
-    if (!slides.length) return;
-    activeImage = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${activeImage * 100}%)`;
-    Array.from(dots.children).forEach((dot, dotIndex) => {
-      dot.classList.toggle('active', dotIndex === activeImage);
-      dot.setAttribute('aria-pressed', String(dotIndex === activeImage));
-    });
-  }
-
-  function openProject(index) {
-    const item = items[index];
-    if (!item) return;
-
-    activeProject = index;
-    activeImage = 0;
-    const title = escapeHtml(item.title);
-    const gallery = projectGallery(item);
-    titleElement.textContent = item.title;
-    descriptionElement.textContent = item.description || item.bannerText || '';
-    track.innerHTML = gallery.map((image, imageIndex) => `
-      <figure class="project-detail-slide">
-        <img src="${escapeHtml(mediaUrl(image))}" alt="${title} image ${imageIndex + 1}" loading="lazy" />
-      </figure>`).join('');
-    dots.innerHTML = gallery.map((_, imageIndex) => `
-      <button type="button" class="slider-dot" aria-label="Show image ${imageIndex + 1}" aria-pressed="false"></button>`).join('');
-    Array.from(dots.children).forEach((dot, imageIndex) => {
-      dot.addEventListener('click', () => updateImage(imageIndex));
-    });
-
-    Array.from(list.querySelectorAll('.portfolio-card')).forEach((card, cardIndex) => {
-      card.classList.toggle('active', cardIndex === activeProject);
-    });
-
-    previousButton.hidden = gallery.length <= 1;
-    nextButton.hidden = gallery.length <= 1;
-    dots.hidden = gallery.length <= 1;
-    detail.classList.remove('hidden');
-    updateImage(0);
-    detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  list.querySelectorAll('[data-project-index]').forEach((card) => {
-    const index = Number(card.dataset.projectIndex);
-    card.addEventListener('click', () => openProject(index));
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openProject(index);
-      }
-    });
+  find('.dialog-close').addEventListener('click', () => dialog.close());
+  find('.dialog-prev').addEventListener('click', () => show(active - 1));
+  find('.dialog-next').addEventListener('click', () => show(active + 1));
+  dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+  dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  dialog.addEventListener('keydown', (event) => {
+    if (project.images.length < 2) return;
+    if (event.key === 'ArrowLeft') show(active - 1);
+    if (event.key === 'ArrowRight') show(active + 1);
   });
 
-  previousButton?.addEventListener('click', () => updateImage(activeImage - 1));
-  nextButton?.addEventListener('click', () => updateImage(activeImage + 1));
-  closeButton?.addEventListener('click', () => {
-    detail.classList.add('hidden');
-    Array.from(list.querySelectorAll('.portfolio-card')).forEach((card) => card.classList.remove('active'));
-  });
-}
-
-function initSlider(sliderId, trackId, dotsId, autoRotate = false) {
-  const slider = document.getElementById(sliderId);
-  const track = document.getElementById(trackId);
-  const dotsContainer = document.getElementById(dotsId);
-  if (!slider || !track || !dotsContainer) return;
-
-  const slides = Array.from(track.children);
-  if (!slides.length) return;
-
-  let activeIndex = 0;
-  let intervalId = null;
-
-  function updateSlider(index) {
-    activeIndex = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${activeIndex * 100}%)`;
-    Array.from(dotsContainer.children).forEach((dot, dotIndex) => {
-      dot.classList.toggle('active', dotIndex === activeIndex);
-      dot.setAttribute('aria-pressed', String(dotIndex === activeIndex));
+  return (item) => {
+    project = item;
+    find('h2').textContent = item.title;
+    find('.dialog-copy p').textContent = item.description || item.bannerText;
+    find('.tech-list').innerHTML = techMarkup(item);
+    ['.dialog-prev', '.dialog-next', '.dialog-count'].forEach((selector) => {
+      find(selector).hidden = item.images.length < 2;
     });
-  }
-
-  dotsContainer.innerHTML = '';
-  slides.forEach((_, index) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'slider-dot';
-    dot.setAttribute('aria-label', `Show project ${index + 1}`);
-    dot.addEventListener('click', () => updateSlider(index));
-    dotsContainer.append(dot);
-  });
-
-  slider.querySelector('.slider-button.prev')?.addEventListener('click', () => updateSlider(activeIndex - 1));
-  slider.querySelector('.slider-button.next')?.addEventListener('click', () => updateSlider(activeIndex + 1));
-
-  if (autoRotate && slides.length > 1) {
-    const start = () => {
-      intervalId = window.setInterval(() => updateSlider(activeIndex + 1), 7000);
-    };
-    const stop = () => window.clearInterval(intervalId);
-
-    start();
-    slider.addEventListener('mouseenter', stop);
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('focusin', stop);
-    slider.addEventListener('focusout', start);
-  }
-
-  updateSlider(0);
+    show(0);
+    document.documentElement.style.overflow = 'hidden';
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
 }
 
 async function setupPortfolio() {
-  await renderSliderTrack('homeSliderTrack');
-  await renderPortfolioCards();
-  initSlider('homePortfolioSlider', 'homeSliderTrack', 'homeSliderDots', true);
+  const grid = document.querySelector('[data-projects]');
+  if (!grid) return;
+
+  const items = (await getPortfolioItems()).map(normalizeProject);
+  const limit = Number(grid.dataset.projects) || items.length;
+  grid.innerHTML = items.slice(0, limit).map((item, index) => `
+    <article class="work-card spot">
+      <div class="work-media">
+        <img src="${escapeHtml(displayImage(item.images[0], item.title))}" alt="" loading="lazy" />
+      </div>
+      <div class="work-copy">
+        <h3><button type="button" class="work-open" data-index="${index}" aria-haspopup="dialog">${escapeHtml(item.title)}</button></h3>
+        <p>${escapeHtml(item.bannerText || item.description)}</p>
+        <ul class="tech-list">${techMarkup(item)}</ul>
+      </div>
+    </article>`).join('');
+  grid.removeAttribute('aria-busy');
+  window.revealElements?.(grid.children);
+
+  const openProject = createProjectDialog();
+  grid.addEventListener('click', (event) => {
+    const button = event.target.closest('.work-open');
+    if (button) openProject(items[Number(button.dataset.index)]);
+  });
 }
 
-document.addEventListener('DOMContentLoaded', setupPortfolio);
+setupPortfolio();

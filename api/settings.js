@@ -6,7 +6,7 @@ const {
   requireAdmin,
   sendJson,
   writeJsonBlob,
-} = require('./_lib');
+} = require('../lib/api');
 const crypto = require('crypto');
 
 function parseDataUrl(dataUrl) {
@@ -57,7 +57,7 @@ module.exports = async function handler(req, res) {
 
     const input = await readBody(req);
     const current = await readJsonBlob(DATA_PATHS.settings, defaultSettings);
-    const logoUrl = input.logoFile ? await uploadLogo(input.logoFile) : String(input.logoUrl || current.logoUrl || '');
+    const logoUrl = input.logoFile ? await uploadLogo(input.logoFile) : String(input.logoUrl ?? current.logoUrl ?? '');
     const settings = normalizeSettings({
       companyName: input.companyName,
       logoText: input.logoText,
@@ -71,3 +71,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Allow', 'GET, PUT');
   return sendJson(res, 405, { error: 'Method not allowed' });
 };
+

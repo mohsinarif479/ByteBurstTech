@@ -1,30 +1,15 @@
 const defaultSiteSettings = {
-  companyName: 'DevCraft Studio',
-  logoText: 'D',
+  companyName: 'ByteBurst Tech',
+  logoText: 'B',
   logoUrl: '',
 };
 
-const siteSettingsCacheKey = 'devcraft-site-settings';
+// Brand details saved in Admin before the ByteBurst rebrand are ignored.
+// Anything saved from Admin after this date is used as normal.
+const REBRANDED_AT = Date.parse('2027-01-01T00:00:00Z');
 
-function markSiteSettingsReady() {
-  document.body?.classList.add('site-settings-ready');
-}
-
-function readCachedSiteSettings() {
-  try {
-    const cached = localStorage.getItem(siteSettingsCacheKey);
-    return cached ? JSON.parse(cached) : null;
-  } catch (error) {
-    return null;
-  }
-}
-
-function cacheSiteSettings(settings) {
-  try {
-    localStorage.setItem(siteSettingsCacheKey, JSON.stringify(settings));
-  } catch (error) {
-    // Storage can be unavailable in private browsing; the fetched settings still apply.
-  }
+function currentBrand(settings) {
+  return settings && Date.parse(settings.updatedAt) >= REBRANDED_AT ? settings : defaultSiteSettings;
 }
 
 function applySiteSettings(settings = defaultSiteSettings) {
@@ -36,8 +21,11 @@ function applySiteSettings(settings = defaultSiteSettings) {
   });
 
   document.querySelectorAll('[data-brand-footer]').forEach((element) => {
-    element.textContent = element.dataset.brandFooter.replace('{company}', companyName);
+    element.textContent = element.dataset.brandFooter.replace('{company}', companyName).replace('{year}', new Date().getFullYear());
   });
+
+  // The ByteBurst mark is already in the page; only replace it with a custom logo or letters.
+  if (!settings.logoUrl && logoText === defaultSiteSettings.logoText) return;
 
   document.querySelectorAll('[data-brand-mark]').forEach((element) => {
     element.innerHTML = '';
@@ -53,25 +41,15 @@ function applySiteSettings(settings = defaultSiteSettings) {
       element.classList.remove('brand-mark-image');
     }
   });
-
-  markSiteSettingsReady();
 }
 
 async function loadSiteSettings() {
-  const cachedSettings = readCachedSiteSettings();
-  if (cachedSettings) applySiteSettings(cachedSettings);
-
   try {
     const response = await fetch('/api/settings', { cache: 'no-store' });
     const data = await response.json();
-    if (response.ok) {
-      applySiteSettings(data.settings);
-      cacheSiteSettings(data.settings);
-    } else if (!cachedSettings) {
-      applySiteSettings(defaultSiteSettings);
-    }
+    if (response.ok) applySiteSettings(currentBrand(data.settings));
   } catch (error) {
-    if (!cachedSettings) applySiteSettings(defaultSiteSettings);
+    applySiteSettings(defaultSiteSettings);
   }
 }
 

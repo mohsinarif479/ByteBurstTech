@@ -1,40 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Secure admin portal for managing DevCraft Studio projects, images, and client messages." />
-  <meta name="theme-color" content="#07111f" />
-  <title>Admin Portal | DevCraft Studio</title>
+  <meta name="robots" content="noindex" />
+  <title>Admin Portal | ByteBurst Tech</title>
+  <meta name="description" content="Admin portal for ByteBurst Tech." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Admin Portal | ByteBurst Tech" />
+  <meta property="og:description" content="Admin portal for ByteBurst Tech." />
+  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/brand/logo-mark.png" />
+  <meta property="og:image" content="https://bytebursttech.vercel.app/images/brand/social-card.png" />
+  <meta property="og:url" content="https://bytebursttech.vercel.app/admin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
   <script defer src="js/site-settings.js"></script>
   <script defer src="js/nav-active.js"></script>
+  <script defer src="js/site.js"></script>
   <script defer src="js/admin.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" data-brand-mark>D</span>
-        <span data-brand-name>DevCraft Studio</span>
+        <span class="brand-mark" data-brand-mark aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="brand1" x2="1" y2="1"><stop stop-color="#1e86f5"/><stop offset="1" stop-color="#2c46c9"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brand1)"/><path fill="#fff" fill-rule="evenodd" d="M12 20a3 3 0 0 1 3-3H29a10 10 0 0 1 8.3 15.6A11.5 11.5 0 0 1 31.5 54H15a3 3 0 0 1-3-3zM21 25v6h7.5a3 3 0 0 0 0-6zM21 39v7h10a3.5 3.5 0 0 0 0-7z"/><rect class="bit" style="--x: -5px; --y: 11px; --i: 0" x="38" y="13" width="7" height="7" rx="1.4" fill="#fff"/><rect class="bit" style="--x: 3px; --y: 17.5px; --i: 1" x="30" y="6.5" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -13px; --y: 4px; --i: 2" x="46" y="20" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -6.5px; --y: 19px; --i: 3" x="39.5" y="5" width="4.5" height="4.5" rx="0.9" fill="#ffb347"/><rect class="bit" style="--x: -15.5px; --y: 12.5px; --i: 4" x="48.5" y="11.5" width="5" height="5" rx="1.0" fill="#ffb347"/><rect class="bit" style="--x: -15px; --y: 19.5px; --i: 5" x="48" y="4.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22px; --y: 5.5px; --i: 6" x="55" y="18.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22.5px; --y: 15.5px; --i: 7" x="55.5" y="8.5" width="2.5" height="2.5" rx="0.5" fill="#fff"/></svg></span>
+        <span data-brand-name>ByteBurst Tech</span>
       </a>
-      <button class="nav-toggle" type="button" aria-controls="siteMenu" aria-expanded="false" aria-label="Open navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="main-nav" id="siteMenu" aria-label="Main navigation">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="portfolio.html">Work</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
-        <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
-        <a href="admin.html" class="button button-outline">Admin</a>
       </nav>
+      <button class="icon-button theme-button" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8a8.5 8.5 0 1 0 11.6 11.6Z"/></svg>
+      </button>
+      <a class="button button-primary" href="contact.html">Start a project</a>
+      <button class="icon-button menu-button" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <main class="admin-page">
+  <main id="main" class="admin-page">
     <div class="container admin-container">
       <section class="admin-panel" id="loginPanel">
         <span class="eyebrow">Protected access</span>
@@ -113,11 +130,11 @@
               <form id="brandForm" class="project-form">
                 <label>
                   Company name
-                  <input type="text" id="companyName" placeholder="DevCraft Studio" required />
+                  <input type="text" id="companyName" placeholder="ByteBurst Tech" required />
                 </label>
                 <label>
                   Logo text
-                  <input type="text" id="logoText" maxlength="3" placeholder="D" />
+                  <input type="text" id="logoText" maxlength="3" placeholder="B" />
                 </label>
                 <label>
                   Logo image URL
@@ -148,18 +165,12 @@
                   Project title
                   <input type="text" id="projectTitle" required />
                 </label>
+                <input type="hidden" id="projectBannerTitle" />
                 <label>
-                  Slider title
-                  <input type="text" id="projectBannerTitle" placeholder="Short headline for the homepage slider" />
+                  Card summary
+                  <textarea id="projectBannerText" rows="3" placeholder="One sentence shown on the project card"></textarea>
                 </label>
-                <label>
-                  Slider text
-                  <textarea id="projectBannerText" rows="3" placeholder="Short slider description"></textarea>
-                </label>
-                <label>
-                  Slider number
-                  <input type="text" id="projectBannerIcon" placeholder="01" />
-                </label>
+                <input type="hidden" id="projectBannerIcon" />
                 <label>
                   Description
                   <textarea id="projectDescription" rows="4" required></textarea>
@@ -245,49 +256,48 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="DevCraft Studio home">
-          <span class="brand-mark" data-brand-mark>D</span>
-          <span data-brand-name>DevCraft Studio</span>
+      <div class="footer-about">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" data-brand-mark aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="brand2" x2="1" y2="1"><stop stop-color="#1e86f5"/><stop offset="1" stop-color="#2c46c9"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brand2)"/><path fill="#fff" fill-rule="evenodd" d="M12 20a3 3 0 0 1 3-3H29a10 10 0 0 1 8.3 15.6A11.5 11.5 0 0 1 31.5 54H15a3 3 0 0 1-3-3zM21 25v6h7.5a3 3 0 0 0 0-6zM21 39v7h10a3.5 3.5 0 0 0 0-7z"/><rect class="bit" style="--x: -5px; --y: 11px; --i: 0" x="38" y="13" width="7" height="7" rx="1.4" fill="#fff"/><rect class="bit" style="--x: 3px; --y: 17.5px; --i: 1" x="30" y="6.5" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -13px; --y: 4px; --i: 2" x="46" y="20" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -6.5px; --y: 19px; --i: 3" x="39.5" y="5" width="4.5" height="4.5" rx="0.9" fill="#ffb347"/><rect class="bit" style="--x: -15.5px; --y: 12.5px; --i: 4" x="48.5" y="11.5" width="5" height="5" rx="1.0" fill="#ffb347"/><rect class="bit" style="--x: -15px; --y: 19.5px; --i: 5" x="48" y="4.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22px; --y: 5.5px; --i: 6" x="55" y="18.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22.5px; --y: 15.5px; --i: 7" x="55.5" y="8.5" width="2.5" height="2.5" rx="0.5" fill="#fff"/></svg></span>
+          <span data-brand-name>ByteBurst Tech</span>
         </a>
-        <p class="footer-copy">Modern websites, custom software, and automation systems built for businesses that need reliable digital products.</p>
+        <p>Websites, custom software, and AI-powered automation, designed and built by Mohsin Arif in Lahore, Pakistan.</p>
       </div>
-      <section class="footer-column">
-        <h2>Explore</h2>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="about.html">About</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-      </section>
-      <section class="footer-column">
+      <nav aria-label="Services">
         <h2>Services</h2>
-        <div class="footer-links" aria-label="Footer services">
-          <a href="services.html">Web Development</a>
-          <a href="services.html">Custom Software</a>
-          <a href="services.html">Automation</a>
-          <a href="services.html">Support</a>
-        </div>
-      </section>
-      <section class="footer-column">
-        <h2>Contact</h2>
-        <div class="footer-links" aria-label="Footer contact">
-          <a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a>
-          <a href="tel:+923080485615">+92 308 0485615</a>
-          <a href="contact.html">Start a Project</a>
-        </div>
-      </section>
+        <ul>
+          <li><a href="services.html#web">Web development</a></li>
+          <li><a href="services.html#software">Custom software</a></li>
+          <li><a href="services.html#automation">Automation</a></li>
+          <li><a href="services.html#support">Strategy and support</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Pages">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="portfolio.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/mohsinarif479" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="files/Mohsin-Arif-CV.pdf" target="_blank">Download CV (PDF)</a></li>
+          <li><a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a></li>
+          <li><a href="tel:+923080485615">+92 308 0485615</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="container footer-bottom">
-      <p data-brand-footer="&copy; 2026 {company}. All rights reserved.">&copy; 2026 DevCraft Studio. All rights reserved.</p>
-      <nav class="footer-links" aria-label="Legal navigation">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+    <div class="container footer-base">
+      <p data-brand-footer="&copy; {year} {company}. All rights reserved.">&copy; 2027 ByteBurst Tech. All rights reserved.</p>
+      <nav aria-label="Legal and admin">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="admin.html" rel="nofollow">Admin</a>
       </nav>
     </div>
   </footer>
 </body>
 </html>
-

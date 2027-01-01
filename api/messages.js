@@ -2,7 +2,7 @@ const {
   readBody,
   requireAdmin,
   sendJson,
-} = require('./_lib');
+} = require('../lib/api');
 const crypto = require('crypto');
 
 const ALLOWED_ATTACHMENT_TYPES = new Set([
@@ -126,7 +126,7 @@ async function deleteMessages(id) {
 async function sendContactEmail(message) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL || 'mohsinarif479@gmail.com';
-  const from = process.env.CONTACT_FROM_EMAIL || 'DevCraft Studio <onboarding@resend.dev>';
+  const from = process.env.CONTACT_FROM_EMAIL || 'ByteBurst Tech <onboarding@resend.dev>';
 
   if (!apiKey) return { sent: false, reason: 'RESEND_API_KEY is not configured' };
 
@@ -231,3 +231,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Allow', 'GET, POST, DELETE');
   return sendJson(res, 405, { error: 'Method not allowed' });
 };
+

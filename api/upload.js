@@ -1,4 +1,4 @@
-const { requireAdmin, readBody, sendJson } = require('./_lib');
+const { requireAdmin, readBody, sendJson } = require('../lib/api');
 const crypto = require('crypto');
 
 function parseDataUrl(dataUrl) {
@@ -42,3 +42,4 @@ module.exports = async function handler(req, res) {
 
   return sendJson(res, 201, { urls: uploaded });
 };
+

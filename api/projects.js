@@ -7,7 +7,7 @@ const {
   requireAdmin,
   sendJson,
   writeJsonBlob,
-} = require('./_lib');
+} = require('../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'GET') {
@@ -30,3 +30,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Allow', 'GET, PUT');
   return sendJson(res, 405, { error: 'Method not allowed' });
 };
+

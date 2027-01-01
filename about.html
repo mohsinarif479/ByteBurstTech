@@ -1,227 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="About Mohsin Arif, a full stack developer specializing in MERN, JavaScript, Python, Next.js, MongoDB, SQL, and production-ready web applications." />
-  <meta name="theme-color" content="#07111f" />
-  <title>About Mohsin Arif | DevCraft Studio</title>
+  <title>About Mohsin Arif | ByteBurst Tech</title>
+  <meta name="description" content="Mohsin Arif is a software engineer in Lahore working in web development, data engineering, and AI with Python, SQL, and the MERN stack." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Mohsin Arif | ByteBurst Tech" />
+  <meta property="og:description" content="Mohsin Arif is a software engineer in Lahore working in web development, data engineering, and AI with Python, SQL, and the MERN stack." />
+  <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/brand/logo-mark.png" />
+  <meta property="og:image" content="https://bytebursttech.vercel.app/images/brand/social-card.png" />
+  <meta property="og:url" content="https://bytebursttech.vercel.app/about" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/styles.css" />
   <script defer src="js/site-settings.js"></script>
   <script defer src="js/nav-active.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/waves.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" data-brand-mark>D</span>
-        <span data-brand-name>DevCraft Studio</span>
+        <span class="brand-mark" data-brand-mark aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="brand1" x2="1" y2="1"><stop stop-color="#1e86f5"/><stop offset="1" stop-color="#2c46c9"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brand1)"/><path fill="#fff" fill-rule="evenodd" d="M12 20a3 3 0 0 1 3-3H29a10 10 0 0 1 8.3 15.6A11.5 11.5 0 0 1 31.5 54H15a3 3 0 0 1-3-3zM21 25v6h7.5a3 3 0 0 0 0-6zM21 39v7h10a3.5 3.5 0 0 0 0-7z"/><rect class="bit" style="--x: -5px; --y: 11px; --i: 0" x="38" y="13" width="7" height="7" rx="1.4" fill="#fff"/><rect class="bit" style="--x: 3px; --y: 17.5px; --i: 1" x="30" y="6.5" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -13px; --y: 4px; --i: 2" x="46" y="20" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -6.5px; --y: 19px; --i: 3" x="39.5" y="5" width="4.5" height="4.5" rx="0.9" fill="#ffb347"/><rect class="bit" style="--x: -15.5px; --y: 12.5px; --i: 4" x="48.5" y="11.5" width="5" height="5" rx="1.0" fill="#ffb347"/><rect class="bit" style="--x: -15px; --y: 19.5px; --i: 5" x="48" y="4.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22px; --y: 5.5px; --i: 6" x="55" y="18.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22.5px; --y: 15.5px; --i: 7" x="55.5" y="8.5" width="2.5" height="2.5" rx="0.5" fill="#fff"/></svg></span>
+        <span data-brand-name>ByteBurst Tech</span>
       </a>
-      <button class="nav-toggle" type="button" aria-controls="siteMenu" aria-expanded="false" aria-label="Open navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="main-nav" id="siteMenu" aria-label="Main navigation">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html">Home</a>
+        <a href="portfolio.html">Work</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
-        <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
-        <a href="admin.html" class="button button-outline">Admin</a>
       </nav>
+      <button class="icon-button theme-button" type="button" aria-label="Switch color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8a8.5 8.5 0 1 0 11.6 11.6Z"/></svg>
+      </button>
+      <a class="button button-primary" href="contact.html">Start a project</a>
+      <button class="icon-button menu-button" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+      </button>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <section class="page-hero about-hero">
-      <div class="container about-hero-grid">
-        <div>
-          <span class="eyebrow">About the developer</span>
-          <h1>Mohsin Arif builds reliable web applications for real business needs.</h1>
-          <p class="section-copy">Full Stack Developer specializing in MERN, JavaScript, Python, Next.js, MongoDB, SQL, and clean software delivery across the full SDLC.</p>
-          <div class="about-actions">
-            <a href="contact.html" class="button button-primary">Hire Mohsin</a>
-            <a href="https://github.com/mohsinarif479" class="button button-outline" target="_blank" rel="noreferrer">GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/mohsin-arif-260242201/" class="button button-outline" target="_blank" rel="noreferrer">LinkedIn Profile</a>
-          </div>
-        </div>
-        <aside class="profile-card">
-          <div class="profile-photo-wrap">
-            <img class="profile-photo" src="images/profile.jpg" alt="Mohsin Arif profile photo" />
-          </div>
-          <h2>Mohsin Arif</h2>
-          <p>Full Stack Developer | MERN | JavaScript | Python</p>
-          <ul>
-            <li>Lahore, Pakistan</li>
-            <li><a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a></li>
-            <li><a href="tel:+923080485615">+92 308 0485615</a></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section">
+  <main id="main">
+    <section class="page-hero">
+      <div class="ribbon" aria-hidden="true"><canvas></canvas></div>
       <div class="container about-grid">
-        <article class="about-panel about-panel-large">
-          <span class="eyebrow">Profile</span>
-          <h2>Developer with practical software-house and freelance experience.</h2>
-          <p>Mohsin has nearly one year of professional and freelance experience developing scalable web applications. He has contributed to 10+ industry-level applications by writing maintainable code, improving performance, debugging technical issues, and delivering high-impact software solutions.</p>
-        </article>
-        <article class="about-panel">
-          <span class="eyebrow">Core stack</span>
-          <div class="skill-cloud">
-            <span>JavaScript</span>
-            <span>React</span>
-            <span>Node.js</span>
-            <span>Express.js</span>
-            <span>Next.js</span>
-            <span>MongoDB</span>
-            <span>SQL</span>
-            <span>Python</span>
-            <span>Java</span>
-            <span>Git</span>
+        <div>
+          <h1>Mohsin Arif, software engineer</h1>
+          <p class="lead">I build web applications, data dashboards, and AI-powered tools for real business needs, using the MERN stack, Python, and SQL.</p>
+          <div class="contact-lines">
+            <span>Lahore, Pakistan</span>
+            <a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a>
+            <a href="tel:+923080485615">+92 308 0485615</a>
           </div>
-        </article>
+          <div class="button-row">
+            <a class="button button-primary" href="contact.html">Hire me <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <a class="button button-outline button-download" href="files/Mohsin-Arif-CV.pdf" target="_blank">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>
+        <a class="text-link github-link" href="https://github.com/mohsinarif479" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          </div>
+        </div>
+        <div class="portrait"><img src="images/profile.jpg" alt="Mohsin Arif seated in an office" width="640" height="640" /></div>
       </div>
     </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Experience</span>
-          <h2>Hands-on work across frontend, backend, APIs, and performance.</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <span>2026 - Present</span>
-            <h3>MERN Stack Development - ElkTech</h3>
-            <p>Developing and maintaining scalable web applications using MongoDB, Express.js, React.js, and Node.js.</p>
-            <ul>
-              <li>Built user-friendly application screens and reusable React components.</li>
-              <li>Created RESTful APIs and database structures for business features.</li>
-              <li>Debugged, optimized, and improved application reliability.</li>
-            </ul>
-          </article>
-          <article class="timeline-item">
-            <span>Jun 2025 - Dec 2025</span>
-            <h3>Web Developer - AB Tech Innovation</h3>
-            <p>Delivered business websites and custom web solutions based on client requirements.</p>
-            <ul>
-              <li>Connected customer-facing screens with back-end services and APIs.</li>
-              <li>Improved performance, accessibility, and cross-browser compatibility.</li>
-              <li>Maintained existing websites, fixed bugs, and added functionality.</li>
-            </ul>
-          </article>
-          <article class="timeline-item">
-            <span>Jan 2025 - Jun 2025</span>
-            <h3>Web Developer Intern - NEXGEN Institute of Technology</h3>
-            <p>Gained real project experience with front-end, back-end, testing, debugging, and version control workflows.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section">
       <div class="container">
-        <div class="section-heading section-heading-row">
-          <div>
-            <span class="eyebrow">Projects</span>
-            <h2>Technical projects with real product thinking.</h2>
-          </div>
-          <a href="portfolio.html" class="button button-outline">View Portfolio</a>
-        </div>
-        <div class="project-showcase-grid">
-          <article class="about-panel">
-            <h3>Biometric Voting System</h3>
-            <p>Secure voting application using biometric authentication, C#, .NET, SQL Server, and a React-based frontend.</p>
-          </article>
-          <article class="about-panel">
-            <h3>Freelancer Auto Bidder</h3>
-            <p>Automated bidding system using JavaScript, web scraping logic, and a React dashboard for bid management.</p>
-          </article>
-          <article class="about-panel">
-            <h3>Online Ticket Reservation</h3>
-            <p>MERN stack booking system with real-time seat management and Stripe payment integration.</p>
-          </article>
-          <article class="about-panel">
-            <h3>Phishing URL Detection</h3>
-            <p>Python and machine learning system for feature extraction and malicious URL classification.</p>
-          </article>
-          <article class="about-panel">
-            <h3>E-Commerce Book Store</h3>
-            <p>MERN stack store with product browsing, cart functionality, authentication, and order management.</p>
-          </article>
-          <article class="about-panel">
-            <h3>File Management System</h3>
-            <p>C++ file management system with create, read, update, delete, and file I/O operations.</p>
-          </article>
+        <div class="section-head"><div>
+          <h2>Practical software-house and freelance experience</h2>
+          <p class="lead">I have contributed to more than 10 industry-level applications by writing maintainable code, improving performance, debugging technical issues, and delivering scalable software.</p>
+        </div></div>
+        <div class="skill-groups">
+          <div><h3>Web development</h3><ul class="tech-list"><li>JavaScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>REST APIs</li></ul></div>
+          <div><h3>Data and AI</h3><ul class="tech-list"><li>Python</li><li>Machine learning</li><li>AI/LLM APIs</li><li>Pandas</li><li>Scikit-learn</li><li>Power BI</li></ul></div>
+          <div><h3>Databases and tools</h3><ul class="tech-list"><li>SQL Server</li><li>PostgreSQL</li><li>ClickHouse</li><li>Docker</li><li>AWS EC2</li><li>Git</li><li>C++</li><li>Java</li></ul></div>
         </div>
       </div>
     </section>
-
-    <section class="section section-highlight">
-      <div class="container education-grid">
-        <article>
-          <span class="eyebrow">Education</span>
-          <h2>Computer Science foundation with practical development focus.</h2>
-        </article>
-        <div class="education-list">
-          <article class="about-panel">
-            <span>2021 - 2025</span>
-            <h3>Bachelor in Computer Science</h3>
-            <p>National University of Computer and Emerging Sciences</p>
-          </article>
+    <div class="wave" style="--from: var(--bg); --to: var(--alt)" aria-hidden="true"><svg viewBox="0 0 2400 64" preserveAspectRatio="none"><path class="fill" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34V64H0Z"/><path class="line" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/><path class="line echo" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/></svg></div>
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head"><div><h2>Experience and education</h2></div></div>
+        <ol class="timeline">
+          <li><time>Oct 2026 to present</time><div>
+            <h3>Junior Data Engineer</h3><p class="org">Rizviz International Impex</p>
+            <ul class="checks"><li>Work with Python, SQL Server, PostgreSQL, and ClickHouse to manage, query, and analyze business data.</li><li>Build Power BI dashboards and reports that support data-driven decisions.</li><li>Containerize applications with Docker and deploy them on AWS EC2.</li><li>Develop AI and machine learning solutions in Python for company use cases.</li></ul>
+          </div></li>
+          <li><time>Jan 2026 to Sep 2026</time><div>
+            <h3>Junior AI/ML Engineer</h3><p class="org">ElkTech Solutions</p>
+            <ul class="checks"><li>Built and evaluated machine learning models with Python, Pandas, NumPy, and Scikit-learn.</li><li>Designed and integrated RESTful APIs and database schemas.</li><li>Worked with the team using Git and agile practices.</li></ul>
+          </div></li>
+          <li><time>Jun 2025 to Dec 2025</time><div>
+            <h3>Intern AI/ML Engineer</h3><p class="org">AB Tech Innovation</p>
+            <ul class="checks"><li>Developed Python-based machine learning and AI applications.</li><li>Implemented feature extraction and trained models for classification tasks.</li><li>Integrated AI models with back-end services and APIs.</li></ul>
+          </div></li>
+          <li><time>Jan 2025 to Jun 2025</time><div>
+            <h3>Web Developer Intern</h3><p class="org">NEXGEN Institute of Technology</p>
+            <p>Gained real project experience with front-end, back-end, testing, debugging, and version control workflows.</p>
+          </div></li>
+          <li><time>2021 to 2025</time><div>
+            <h3>Bachelor in Computer Science</h3><p class="org">National University of Computer and Emerging Sciences</p>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+    <div class="wave" style="--from: var(--alt); --to: var(--bg)" aria-hidden="true"><svg viewBox="0 0 2400 64" preserveAspectRatio="none"><path class="fill" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34V64H0Z"/><path class="line" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/><path class="line echo" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/></svg></div>
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Have something you want built?</h2><p>Tell me what you need. Most new project requests get a reply within 24 hours.</p></div>
+          <a class="button" href="contact.html">Start a project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
+    <div class="wave" style="--from: var(--bg); --to: #050a14" aria-hidden="true"><svg viewBox="0 0 2400 64" preserveAspectRatio="none"><path class="fill" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34V64H0Z"/><path class="line" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/><path class="line echo" d="M0 34C100 34 140 13 270 13S440 48 600 48 790 20 930 20 1100 34 1200 34C1300 34 1340 13 1470 13S1640 48 1800 48 1990 20 2130 20 2300 34 2400 34"/></svg></div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="DevCraft Studio home">
-          <span class="brand-mark" data-brand-mark>D</span>
-          <span data-brand-name>DevCraft Studio</span>
+      <div class="footer-about">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" data-brand-mark aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="brand2" x2="1" y2="1"><stop stop-color="#1e86f5"/><stop offset="1" stop-color="#2c46c9"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#brand2)"/><path fill="#fff" fill-rule="evenodd" d="M12 20a3 3 0 0 1 3-3H29a10 10 0 0 1 8.3 15.6A11.5 11.5 0 0 1 31.5 54H15a3 3 0 0 1-3-3zM21 25v6h7.5a3 3 0 0 0 0-6zM21 39v7h10a3.5 3.5 0 0 0 0-7z"/><rect class="bit" style="--x: -5px; --y: 11px; --i: 0" x="38" y="13" width="7" height="7" rx="1.4" fill="#fff"/><rect class="bit" style="--x: 3px; --y: 17.5px; --i: 1" x="30" y="6.5" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -13px; --y: 4px; --i: 2" x="46" y="20" width="5.5" height="5.5" rx="1.1" fill="#9fd4ff"/><rect class="bit" style="--x: -6.5px; --y: 19px; --i: 3" x="39.5" y="5" width="4.5" height="4.5" rx="0.9" fill="#ffb347"/><rect class="bit" style="--x: -15.5px; --y: 12.5px; --i: 4" x="48.5" y="11.5" width="5" height="5" rx="1.0" fill="#ffb347"/><rect class="bit" style="--x: -15px; --y: 19.5px; --i: 5" x="48" y="4.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22px; --y: 5.5px; --i: 6" x="55" y="18.5" width="3" height="3" rx="0.6" fill="#9fd4ff"/><rect class="bit" style="--x: -22.5px; --y: 15.5px; --i: 7" x="55.5" y="8.5" width="2.5" height="2.5" rx="0.5" fill="#fff"/></svg></span>
+          <span data-brand-name>ByteBurst Tech</span>
         </a>
-        <p class="footer-copy">Modern websites, custom software, and automation systems built for businesses that need reliable digital products.</p>
+        <p>Websites, custom software, and AI-powered automation, designed and built by Mohsin Arif in Lahore, Pakistan.</p>
       </div>
-      <section class="footer-column">
-        <h2>Explore</h2>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="about.html">About</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-      </section>
-      <section class="footer-column">
+      <nav aria-label="Services">
         <h2>Services</h2>
-        <div class="footer-links" aria-label="Footer services">
-          <a href="services.html">Web Development</a>
-          <a href="services.html">Custom Software</a>
-          <a href="services.html">Automation</a>
-          <a href="services.html">Support</a>
-        </div>
-      </section>
-      <section class="footer-column">
-        <h2>Contact</h2>
-        <div class="footer-links" aria-label="Footer contact">
-          <a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a>
-          <a href="tel:+923080485615">+92 308 0485615</a>
-          <a href="contact.html">Start a Project</a>
-        </div>
-      </section>
+        <ul>
+          <li><a href="services.html#web">Web development</a></li>
+          <li><a href="services.html#software">Custom software</a></li>
+          <li><a href="services.html#automation">Automation</a></li>
+          <li><a href="services.html#support">Strategy and support</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Pages">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="portfolio.html">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/mohsinarif479" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="files/Mohsin-Arif-CV.pdf" target="_blank">Download CV (PDF)</a></li>
+          <li><a href="mailto:mohsinarif479@gmail.com">mohsinarif479@gmail.com</a></li>
+          <li><a href="tel:+923080485615">+92 308 0485615</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="container footer-bottom">
-      <p data-brand-footer="&copy; 2026 {company}. All rights reserved.">&copy; 2026 DevCraft Studio. All rights reserved.</p>
-      <nav class="footer-links" aria-label="Legal navigation">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+    <div class="container footer-base">
+      <p data-brand-footer="&copy; {year} {company}. All rights reserved.">&copy; 2027 ByteBurst Tech. All rights reserved.</p>
+      <nav aria-label="Legal and admin">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="admin.html" rel="nofollow">Admin</a>
       </nav>
     </div>
   </footer>
 </body>
 </html>
-

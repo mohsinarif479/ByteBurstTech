@@ -1,4 +1,4 @@
-const { requireAdmin, sendJson } = require('./_lib');
+const { requireAdmin, sendJson } = require('../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -29,3 +29,4 @@ module.exports = async function handler(req, res) {
   const body = Buffer.from(await response.arrayBuffer());
   res.end(body);
 };
+

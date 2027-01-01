@@ -1,4 +1,4 @@
-const { isAuthenticated, sendJson } = require('../_lib');
+const { isAuthenticated, sendJson } = require('../../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -8,3 +8,4 @@ module.exports = async function handler(req, res) {
 
   return sendJson(res, 200, { authenticated: isAuthenticated(req) });
 };
+

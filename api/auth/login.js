@@ -7,7 +7,7 @@ const {
   readJsonBlob,
   sendJson,
   writeJsonBlob,
-} = require('../_lib');
+} = require('../../lib/api');
 
 const MAX_ATTEMPTS = 5;
 const LOCK_DURATION_MS = 5 * 60 * 1000;
@@ -64,3 +64,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+

@@ -22,18 +22,24 @@ function readFileAsDataUrl(file) {
   });
 }
 
+function escapeAttachmentName(name) {
+  const element = document.createElement('i');
+  element.textContent = name;
+  return element.innerHTML;
+}
+
 function renderAttachmentPreview() {
   if (!contactAttachmentPreview) return;
 
   if (!selectedAttachments.length) {
-    contactAttachmentPreview.innerHTML = '<p class="note">No files attached.</p>';
+    contactAttachmentPreview.innerHTML = '';
     return;
   }
 
   contactAttachmentPreview.innerHTML = selectedAttachments
     .map((file, index) => `
       <div class="attachment-preview-item">
-        <span>${file.name}</span>
+        <span>${escapeAttachmentName(file.name)}</span>
         <small>${Math.ceil(file.size / 1024)} KB</small>
         <button type="button" data-index="${index}" class="removeContactAttachment">Remove</button>
       </div>`)
@@ -74,10 +80,12 @@ contactForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const formData = new FormData(contactForm);
+  const projectType = String(formData.get('projectType') || '');
+  const details = String(formData.get('message') || '').trim();
   const payload = {
     name: String(formData.get('name') || '').trim(),
     email: String(formData.get('email') || '').trim(),
-    message: String(formData.get('message') || '').trim(),
+    message: details && projectType ? `Project type: ${projectType}\n\n${details}` : details,
     attachments: selectedAttachments,
   };
 
@@ -108,6 +116,6 @@ contactForm?.addEventListener('submit', async (event) => {
     setStatus(`${error.message || 'Message could not be sent right now.'} Please email me directly.`, true);
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = 'Send Message';
+    submitButton.textContent = 'Send message';
   }
 });

@@ -1,4 +1,4 @@
-const { sendJson } = require('./_lib');
+const { sendJson } = require('../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -27,3 +27,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+

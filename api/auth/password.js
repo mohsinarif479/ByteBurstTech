@@ -6,7 +6,7 @@ const {
   requireAdmin,
   sendJson,
   writeJsonBlob,
-} = require('../_lib');
+} = require('../../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'PUT') {
@@ -34,3 +34,4 @@ module.exports = async function handler(req, res) {
 
   return sendJson(res, 200, { ok: true });
 };
+

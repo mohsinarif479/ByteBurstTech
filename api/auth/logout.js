@@ -1,4 +1,4 @@
-const { clearSessionCookie, sendJson } = require('../_lib');
+const { clearSessionCookie, sendJson } = require('../../lib/api');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -9,3 +9,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Set-Cookie', clearSessionCookie());
   return sendJson(res, 200, { ok: true });
 };
+

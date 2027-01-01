@@ -113,6 +113,11 @@ function escapeHtml(value = '') {
   });
 }
 
+// Uploaded images live in private storage, so they are shown through the media endpoint.
+function adminMediaUrl(url = '') {
+  return url.includes('.blob.vercel-storage.com/') ? `/api/media?url=${encodeURIComponent(url)}` : url;
+}
+
 async function requestJson(url, options = {}) {
   const response = await fetch(url, {
     credentials: 'same-origin',
@@ -190,8 +195,8 @@ function renderBrandPreview(settings = {}) {
   if (!brandPreview) return;
 
   const previewUrl = selectedLogo?.preview || settings.logoUrl || logoUrl?.value || '';
-  const previewName = companyName?.value || settings.companyName || 'DevCraft Studio';
-  const previewText = logoText?.value || previewName.charAt(0) || 'D';
+  const previewName = companyName?.value || settings.companyName || 'ByteBurst Tech';
+  const previewText = logoText?.value || previewName.charAt(0) || 'B';
 
   brandPreview.innerHTML = `
     <div class="brand-preview-card">
@@ -207,9 +212,9 @@ async function loadBrandSettings() {
 
   try {
     const data = await requestJson('/api/settings');
-    const settings = data.settings || {};
-    companyName.value = settings.companyName || 'DevCraft Studio';
-    logoText.value = settings.logoText || (companyName.value.charAt(0) || 'D');
+    const settings = currentBrand(data.settings);
+    companyName.value = settings.companyName || 'ByteBurst Tech';
+    logoText.value = settings.logoText || (companyName.value.charAt(0) || 'B');
     logoUrl.value = settings.logoUrl || '';
     selectedLogo = null;
     renderBrandPreview(settings);
@@ -253,7 +258,7 @@ function renderImagePreview() {
   imagePreviewList.innerHTML = selectedImages
     .map((image, index) => `
       <div class="upload-preview-item">
-        <img src="${escapeHtml(image.preview || image.url)}" alt="Selected project image ${index + 1}" />
+        <img src="${escapeHtml(adminMediaUrl(image.preview || image.url))}" alt="Selected project image ${index + 1}" />
         <button type="button" data-index="${index}" class="removeUpload">Remove</button>
       </div>`)
     .join('');
@@ -269,6 +274,8 @@ function renderImagePreview() {
 function resetProjectForm() {
   projectForm.reset();
   editingIndex.value = '';
+  projectBannerTitle.value = '';
+  projectBannerIcon.value = '';
   selectedImages = [];
   saveProjectButton.textContent = 'Save Project';
   cancelEditButton.classList.add('hidden');
@@ -286,9 +293,8 @@ function renderAdminItems() {
   adminPortfolioList.innerHTML = projects
     .map((item, index) => {
       const title = escapeHtml(item.title);
-      const cover = escapeHtml(item.images?.[0] || item.imageUrl || 'images/project-default.svg');
+      const cover = escapeHtml(adminMediaUrl(item.images?.[0] || item.imageUrl || 'images/project-default.svg'));
       const description = escapeHtml(item.description);
-      const bannerTitle = escapeHtml(item.bannerTitle || item.title);
       const count = item.images?.length || 1;
 
       return `
@@ -297,7 +303,6 @@ function renderAdminItems() {
             <img class="project-thumb" src="${cover}" alt="${title}" loading="lazy" />
             <div>
               <h3>${title}</h3>
-              <p><strong>Slider:</strong> ${bannerTitle}</p>
               <p><strong>Images:</strong> ${count}</p>
               <p>${description}</p>
             </div>
